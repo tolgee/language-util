@@ -50,4 +50,9 @@ describe('suggesting', () => {
     expect(suggestions[0].languageId).toEqual('it');
     expect(suggestions[1].languageId).toEqual('it-IT');
   });
+  test('catalan suggests the Catalonia flag first', () => {
+    const catalan = suggest('catalan').find((i) => i.languageId === 'ca');
+    expect(catalan?.flags[0]).toEqual('🏴󠁥󠁳󠁣󠁴󠁿');
+    expect(catalan?.flags).toContain('🇦🇩');
+  });
 });

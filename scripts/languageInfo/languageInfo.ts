@@ -579,6 +579,15 @@ import * as territoryInfoData from 'cldr-core/supplemental/territoryInfo.json';
 import { languageTerritoryOrder } from '../../src/languageTerritoryOrder';
 import countryFlagEmoji from 'country-flag-emoji';
 
+/**
+ * Flags that are not a country flag, added before the country flags of the language.
+ * Their svg is provided in ./customFlags (named by the emoji hex).
+ * Catalonia is the tag sequence "es-ct": there is no standard flag emoji or Twemoji asset for it.
+ */
+const LANGUAGE_CUSTOM_FLAGS: Record<string, string[]> = {
+  ca: ['🏴󠁥󠁳󠁣󠁴󠁿'],
+};
+
 export interface LanguageInfo {
   englishName: string;
   originalName: string;
@@ -606,9 +615,12 @@ export const getLanguageInfo = (language: string): LanguageInfo | undefined => {
       englishName: enDn.of(language),
       originalName: orDn.of(language),
       regions,
-      flags: regions
-        .map((r) => getCountryFlagEmoji(r))
-        .filter((i) => i !== undefined) as string[],
+      flags: [
+        ...(LANGUAGE_CUSTOM_FLAGS[language] || []),
+        ...(regions
+          .map((r) => getCountryFlagEmoji(r))
+          .filter((i) => i !== undefined) as string[]),
+      ],
       population: getLanguagePopulation(language),
     };
   }

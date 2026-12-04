@@ -337,7 +337,7 @@ export const languageInfo = {
     englishName: 'Catalan',
     originalName: 'català',
     regions: ['AD'],
-    flags: ['🇦🇩'],
+    flags: ['🏴󠁥󠁳󠁣󠁴󠁿', '🇦🇩'],
     population: 8679139,
   },
   'ca-AD': {
